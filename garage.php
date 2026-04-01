@@ -6,14 +6,14 @@ startpage("Garasje");
 echo '<img src="images/headers/garasje.png" alt>';
 if (fengsel()) {
     $bu = fengsel(true);
-    echo feil('Du er i fengsel, gjenstående tid: <span id="fengsel">' . $bu . '</span>
-<br>Du er ute kl. ' . date("H:i:s d.m.Y", (time() + $bu))) .
+    echo feil('You are in jail, remaining time: <span id="fengsel">' . $bu . '</span>
+<br>You are freekl. ' . date("H:i:s d.m.Y", (time() + $bu))) .
         '<script>teller(' . $bu . ', "fengsel", false, \'ned\');</script>';
 } elseif (bunker()) {
     $bu = bunker(true);
     echo '
     <p class="feil">Du er i bunker, gjenstående tid:
-    <span id="bunker">' . $bu . '</span><br>Du er ute kl. ' . date("H:i:s d.m.Y", $bu) . '</p>
+    <span id="bunker">' . $bu . '</span><br>You are freekl. ' . date("H:i:s d.m.Y", $bu) . '</p>
     <script>
     teller(' . ($bu - time()) . ', "bunker", false, \'ned\');
     </script>
@@ -42,17 +42,17 @@ if (fengsel()) {
                             $errors["res"] .= ', fordi bilen var i samme by som du stjal den i';
                         } else {
                             $pris = $cartypes[$f->car_id]["price"];
-                            $s = $db->query("SELECT * FROM `garage` 
-WHERE `uid` = '{$obj->id}' AND 
-      `transferred` <> '0' AND 
-      `transferred` < UNIX_TIMESTAMP() AND 
-      `id` = '{$bil}' AND 
-      `sold` = '0' AND 
-      `stolen_city` <> `current_city` 
+                            $s = $db->query("SELECT * FROM `garage`
+WHERE `uid` = '{$obj->id}' AND
+      `transferred` <> '0' AND
+      `transferred` < UNIX_TIMESTAMP() AND
+      `id` = '{$bil}' AND
+      `sold` = '0' AND
+      `stolen_city` <> `current_city`
 ORDER BY `id` DESC");
                             if ($db->num_rows() == 1) {
-                                $db->query("UPDATE `garage` SET `sold` = '1' 
-WHERE `uid` = '{$obj->id}' AND 
+                                $db->query("UPDATE `garage` SET `sold` = '1'
+WHERE `uid` = '{$obj->id}' AND
       `id` = '{$bil}'
       LIMIT 1");
                                 $success['num'] += 1;
@@ -90,9 +90,9 @@ WHERE `uid` = '{$obj->id}' AND
                 $bil = $db->escape($bil);
                 if (is_numeric($tilby)) {
                     $tras = time() + 1800;
-                    $gc = $db->query("SELECT * FROM `garage` 
-WHERE `id` = '{$bil}' AND 
-      `uid` = '{$obj->id}' AND 
+                    $gc = $db->query("SELECT * FROM `garage`
+WHERE `id` = '{$bil}' AND
+      `uid` = '{$obj->id}' AND
       `sold` = '0'");
                     if ($db->num_rows() == 1) {
                         $f = $db->fetch_object($gc);
@@ -105,10 +105,10 @@ WHERE `id` = '{$bil}' AND
                                 $errors['res'] .= ', fordi bilen ikke kan sendes tilbake til byen den ble stjålet i';
                             } else {
                                 if ($f->current_city == $obj->city) {
-                                    if ($db->query("UPDATE `garage` 
+                                    if ($db->query("UPDATE `garage`
 SET `current_city` = '{$tilby}',
-    `transferred` = '{$tras}' 
-WHERE `uid` = '{$obj->id}' AND 
+    `transferred` = '{$tras}'
+WHERE `uid` = '{$obj->id}' AND
       `id` = '$bil'")) {
                                         $success['num'] += 1;
                                     }
@@ -138,12 +138,12 @@ WHERE `uid` = '{$obj->id}' AND
         }
         if (isset($_POST['selgalle'])) {
             $now = time();
-            $gc = $db->query("SELECT * FROM `garage` 
-WHERE `transferred` < '$now' AND 
-      `transferred` <> '0' AND 
-      `uid` = '{$obj->id}' AND 
-      `current_city` <> `stolen_city` AND 
-      `current_city` = '{$obj->city}' AND 
+            $gc = $db->query("SELECT * FROM `garage`
+WHERE `transferred` < '$now' AND
+      `transferred` <> '0' AND
+      `uid` = '{$obj->id}' AND
+      `current_city` <> `stolen_city` AND
+      `current_city` = '{$obj->city}' AND
       `sold` = '0'");
             if ($db->num_rows() >= 1) {
                 $sum = 0;
@@ -151,11 +151,11 @@ WHERE `transferred` < '$now' AND
                 $pre = ($ant == 1) ? null : 'er';
                 while ($b = mysqli_fetch_object($gc)) {
                     $sum = $sum + ($cartypes[$b->car_id]["price"]);
-                    $db->query("UPDATE `garage` SET `sold` = '1' 
-WHERE `uid` = '{$obj->id}' AND 
+                    $db->query("UPDATE `garage` SET `sold` = '1'
+WHERE `uid` = '{$obj->id}' AND
       `id` = '{$b->id}' LIMIT 1");
                 }
-                $db->query("UPDATE `users` SET `hand` = (`hand` + {$sum}) 
+                $db->query("UPDATE `users` SET `hand` = (`hand` + {$sum})
 WHERE `id` = '{$obj->id}' LIMIT 1");
                 echo lykket('Du har solgt ' . $ant . ' bil' . $pre . ' for ' . number_format($sum) . 'kr!');
             } else {
@@ -163,9 +163,9 @@ WHERE `id` = '{$obj->id}' LIMIT 1");
             }
         }
     }
-    $sql = "SELECT * FROM `garage` 
-WHERE `uid` = '{$obj->id}' AND 
-      `sold` = '0' AND 
+    $sql = "SELECT * FROM `garage`
+WHERE `uid` = '{$obj->id}' AND
+      `sold` = '0' AND
       `transferred` >= '0' ORDER BY `id` DESC";
     if ($db->num_rows($db->query($sql)) >= 1) {
         echo '
@@ -236,7 +236,7 @@ WHERE `uid` = '{$obj->id}' AND
             echo feil('Du har ingen biler!');
         }
     }
-    echo '</br><a class href="garasje.php?verdier">Sjekk verdiene på bilene!</a>';
+    echo '</br><a class href="garage.php?verdier">Sjekk verdiene på bilene!</a>';
 }
 ?>
     <script>

@@ -2,19 +2,19 @@
 include("core.php");
 startpage("Kriminalitet");
 echo '<img alt src="images/headers/krim.png"><p>Når du først starter med kriminalitet,
- så vil du kun ha et valg. Ettersom du kommer opp i rank, så vil nye valg låses opp. 
+ så vil du kun ha et valg. Ettersom du kommer opp i rank, så vil nye valg låses opp.
  Hvis du ikke ser noen valg, kontakt support!</p>';
 $jailed = false;
 if (fengsel()) {
     $bu = fengsel(true);
-    echo feil('Du er i fengsel, gjenstående tid: <span id="fengsel">' . $bu . '</span>
-<br>Du er ute kl. ' . date("H:i:s d.m.Y", (time() + $bu))) .
+    echo feil('You are in jail, remaining time: <span id="fengsel">' . $bu . '</span>
+<br>You are freekl. ' . date("H:i:s d.m.Y", (time() + $bu))) .
         '<script>teller(' . $bu . ', "fengsel", false, \'ned\');</script>';
 } elseif (bunker()) {
     $bu = bunker(true);
     echo '
     <p class="feil">Du er i bunker, gjenstående tid:
-    <span id="bunker">' . $bu . '</span><br>Du er ute kl. ' . date("H:i:s d.m.Y", $bu) . '</p>
+    <span id="bunker">' . $bu . '</span><br>You are freekl. ' . date("H:i:s d.m.Y", $bu) . '</p>
     <script>
     teller(' . ($bu - time()) . ', "bunker", false, \'ned\');
     </script>

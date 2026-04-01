@@ -10,7 +10,7 @@ if (!(bunker())) {
     echo '<h1>Fengsel</h1>';
     $bu = bunker(true);
     echo '
-	<p class="feil">Du er i bunker, gjenstående tid: <span id="bunker">' . $bu . '</span><br>Du er ute kl. ' . date("H:i:s d.m.Y",
+	<p class="feil">Du er i bunker, gjenstående tid: <span id="bunker">' . $bu . '</span><br>You are freekl. ' . date("H:i:s d.m.Y",
             (time() + $bu)) . '</p>
 	<script>
 	teller(' . $bu . ',\'bunker\',false,\'ned\');
@@ -151,7 +151,7 @@ if (!(bunker())) {
                             <td colspan="4" style="text-align: center;">
                                 <input type="submit" value="Bryt ut!" name="bryte" class="button2">
                                 <input type="submit" value="Kjøp ut!" name="kjope" class="button2">
-                                
+
                             </td>
                         </tr>';
                     echo $extra;
@@ -184,7 +184,7 @@ if (!(bunker())) {
 }
 if (fengsel() == true) {
     echo '
-<p class="feil">Du er i fengsel, gjenstående tid: <span id="krim">' . fengsel(true) . '</span></p>
+<p class="feil">You are in jail, remaining time: <span id="krim">' . fengsel(true) . '</span></p>
 <script type= "text/javascript">
 teller(' . fengsel(true) . ',\'krim\',true,\'ned\');
 </script>

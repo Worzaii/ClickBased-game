@@ -497,8 +497,8 @@ function canUseFunction($jail, $bunker)
         $fe = fengsel(true);
         if ($fe !== false) {
             $write .= feil(
-                    'Du er i fengsel, gjenstående tid: <span id="fengsel">' . $fe . '</span>
-            <br>Du er ute kl. ' . date("H:i:s d.m.Y", (time() + $fe))
+                    'You are in jail, remaining time: <span id="fengsel">' . $fe . '</span>
+            <br>You are freekl. ' . date("H:i:s d.m.Y", (time() + $fe))
                 ) .
                 '<script>teller(' . $fe . ', "fengsel", false, \'ned\');</script>';
         }
@@ -508,7 +508,7 @@ function canUseFunction($jail, $bunker)
         if ($bu !== false) {
             $write .= '
             <p class="feil">Du er i bunker, gjenstående tid:
-            <span id="bunker">' . $bu . '</span><br>Du er ute kl. ' . date("H:i:s d.m.Y", $bu) . '</p>
+            <span id="bunker">' . $bu . '</span><br>You are freekl. ' . date("H:i:s d.m.Y", $bu) . '</p>
             <script>
             teller(' . ($bu - time()) . ', "bunker", false, \'ned\');
             </script>

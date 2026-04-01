@@ -6,7 +6,7 @@ if (bunker()) {
     $bu = bunker(true);
     $tid = date("H:i:s d.m.Y", $bu);
     echo <<<HTML
-    <p class="feil">Du er i fengsel, gjenstående tid: <span id="fengsel">$bu</span><br>Du er ute: $tid</p>
+    <p class="feil">You are in jail, remaining time: <span id="fengsel">$bu</span><br>Du er ute: $tid</p>
     <script>
     teller('$bu','bunker',false,'ned');
     </script>
@@ -16,7 +16,7 @@ HTML;
     $fe = fengsel(true);
     $tid = date("H:i:s d.m.Y", $fe);
     echo <<<HTML
-    <p class="feil">Du er i fengsel, gjenstående tid: <span id="fengsel">$fe</span><br>Du er ute: $tid</p>
+    <p class="feil">You are in jail, remaining time: <span id="fengsel">$fe</span><br>Du er ute: $tid</p>
     <script>
     teller('$fe','bunker',false,'ned');
     </script>

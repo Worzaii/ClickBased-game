@@ -1,11 +1,11 @@
 <?php
 include("core.php");
-startpage("Firma-paneler");
+startpage("Company panels");
 if (bunker()) {
     $bu = bunker(true);
     $tid = date("H:i:s d.m.Y", $bu);
     echo <<<HTML
-    <p class="feil">Du er i fengsel, gjenstående tid: <span id="fengsel">$bu</span><br>Du er ute: $tid</p>
+    <p class="feil">You are in jail, remaining time: <span id="fengsel">$bu</span><br>You are free: $tid</p>
     <script>
     teller('$bu','bunker',false,'ned');
     </script>
@@ -14,14 +14,14 @@ HTML;
     $fe = fengsel(true);
     $tid = date("H:i:s d.m.Y", $fe);
     echo <<<HTML
-    <p class="feil">Du er i fengsel, gjenstående tid: <span id="fengsel">$fe</span><br>Du er ute: $tid</p>
+    <p class="feil">You are in jail, remaining time: <span id="fengsel">$fe</span><br>You are free: $tid</p>
     <script>
     teller('$fe','bunker',false,'ned');
     </script>
 HTML;
 } else {
-    echo '<h1>Dine firmaer</h1>';
-    $config = ["type" => ["1" => "Lottofirma", "2" => "Flyplassfirma"]];
+    echo '<h1>Your companies</h1>';
+    $config = ["type" => ["1" => "Lottery company", "2" => "Airplane company"]];
     $s = $db->query("SELECT count(*) FROM `firms` ORDER BY `id` ASC");
     /**
      * TODO: Recreate the script with the logic within instead of query. Convert to fully PDO query prepared statements
@@ -37,27 +37,27 @@ HTML;
                     /*Er eieren...*/
                     $db->query("UPDATE `users` SET `hand` = (`hand` + " . $in[3] . ") WHERE `id` = '{$eier}' LIMIT 1");
                     $db->query("UPDATE `firms` SET `bank` = '0' WHERE `id` = '$id' LIMIT 1");
-                    echo lykket('Du tok ut ' . number_format($in[3]) . ' kr!');
+                    echo lykket('You withdrew ' . number_format($in[3]) . '$!');
                 } else {
-                    echo feil('Dette er ikke ditt firma!');
+                    echo feil('This isn\'t your company!');
                 }
             } elseif (isset($_POST['overfor']) && isset($_POST['overfortil'])) {
                 $usr = $_POST['overfortil'];
                 $id = $db->escape($_POST['id']);
-                $u = (getUser($usr) == true) ? true : false;
-                if ($u == true) {
+                $u = getUser($usr) == true;
+                if ($u) {
                     $uin = getUser($usr, 1);
                     if (is_numeric($uin)) {
                         if ($db->query("UPDATE `firms` SET `uid` = '{$uin}' WHERE `id` = '$id' LIMIT 1")) {
                             echo lykket('Du har overført firmaet ditt til ' . user($uin) . '!');
                             #sysmel($uin,'<b>--Firma</b><br>Du har mottat et firma ifra ' . user($obj->id) . '! Klikk
-                            # her for å se ditt panel over firmaene dine: <a href="firmaer.php">Firmapanel</a>');
+                            # her for å se ditt panel over firmaene dine: <a href="companies.php">Firmapanel</a>');
                         } else {
-                            echo feil('Feil i spørring! ' . $db->get_last_error() . '');
+                            echo feil('Query error! ' . $db->get_last_error());
                         }
                     }
                 } else {
-                    echo feil('Brukeren eksisterer ikke!');
+                    echo feil('User doesn\'t exist!');
                 }
             }
         }
@@ -87,44 +87,44 @@ HTML;
                     $v3 = $db->escape($_POST['edit3lotto']);
                     $v4 = $db->escape($_POST['edit4lotto']);
                     if ($v1 == $current_value1 && $v2 == $current_value2 && $v3 == $current_value3 && $v4 == $current_value4) {
-                        echo feil('Verdiene er allerede oppdatert, prøv heller å endre den før du lagrer! =)');
+                        echo feil('The values are already updated, try changing them before you try saving! =)');
                     } elseif (($v1 >= 10000 && $v1 <= 1000000) && ($v2 >= 10 && $v2 <= 60) && ($v3 >= 5 && $v3 <= 30) && ($v4 >= 100 && $v4 <= 1000)) {
                         if ($db->query("INSERT INTO lotteryconfig(`ticketprice`,`timestamp`,`percentage`,`numticks`) VALUES('$v1','$v2','$v3','$v4')")) {
-                            echo lykket('Du har oppdatert instillingene for lotto, de vil bli aktive ved neste runde.');
+                            echo lykket('You\'ve updated lottery settings, they will take effect from next round.');
                             $current_value1 = $v1;
                             $current_value2 = $v2;
                             $current_value3 = $v3;
                             $current_value4 = $v4;
                         } else {
-                            echo feil('Det oppstod en feil ved oppdatering, ta kontakt med Werzaire og gi han dette: "' . mysqli_error($db->con) . '"');
+                            echo feil('There was an error during update, contact admin.');
                         }
                     } else {
                         if ($v1 >= 10000 && $v1 <= 1000000) {
-                            echo warning('Tallet må være mellom 10,000kr-1,000,000kr på loddprisen!');
+                            echo warning('The value must be between 10 000 and 1 000 000 per ticket.');
                         }
                         if ($v2 >= 10 && $v2 <= 60) {
-                            echo warning('Tallet må være mellom 10 til 60 minutter på tiden!');
+                            echo warning('Time must be between 10 and 60 minutes!');
                         }
                         if ($v3 >= 5 && $v3 <= 30) {
-                            echo warning('Tallet må være mellom 5%-15% på prosenten som trekkes av til firmakonto!');
+                            echo warning('Taxes must be between 5-30% that are taken from the prize pool.');
                         }
                         if ($v4 >= 100 && $v4 <= 1000) {
-                            echo warning('Tallet må være mellom 100-1,000 stk på antall lodd spillere kan kjøpe samtidig!');
+                            echo warning('Max number of tickets per player must be between 100 and 1 000!');
                         }
                     }
                 }
                 $ex = '
       <tr>
-        <td>Pris per lodd:</td><td><input name="edit1lotto" type="number" min="10000" max="1000000" value="' . $current_value1 . '"> kr<br>Minst: 10,000kr Maks: 1,000,000kr</td>
+        <td>Price per ticket:</td><td><input name="edit1lotto" type="number" min="10000" max="1000000" value="' . $current_value1 . '">$<br>Minimum: $10 000 Max: $1 000 000</td>
       </tr>
       <tr>
-        <td>Tid per lottorunde:</td><td><input name="edit2lotto" type="number" min="10" max="60" value="' . $current_value2 . '"> minutter<br>Minst: 10 minutter Maks 1 time(60 minutter)</td>
+        <td>Time for each round:</td><td><input name="edit2lotto" type="number" min="10" max="60" value="' . $current_value2 . '"> min<br>Minimum: 10 minutes, max 1 hour (60 minutes)</td>
       </tr>
       <tr>
-        <td>Trekk til deg:</td><td><input name="edit3lotto" type="number" min="5" max="15" value="' . $current_value3 . '"> % trekk<br>Minst: 5% Maks: 30%</td>
+        <td>Tax taken of prize pool:</td><td><input name="edit3lotto" type="number" min="5" max="30" value="' . $current_value3 . '"> %<br>Min: 5% Max: 30%</td>
       </tr>
       <tr>
-        <td>Antall mulige lodd:</td><td><input name="edit4lotto" type="number" min="100" max="1000" value="' . $current_value4 . '"> stk<br>Minst: 100 lodd Maks: 1,000 lodd</td>
+        <td>Max ticket per person:</td><td><input name="edit4lotto" type="number" min="100" max="1000" value="' . $current_value4 . '"> tickets<br>Min: 100, max: 1 000 lodd</td>
       </tr>
       ';
                 $by = null;
@@ -136,24 +136,24 @@ HTML;
             echo '<form method="post" action="">
     <table class="table">
       <thead>
-        <tr><th colspan="2">Type: ' . $config['type'][$a->Type] . '&raquo;<span title="Flyplassens navn">' . htmlentities($a->Navn) . "</span>" . $by . '</th></tr>
+        <tr><th colspan="2">Type: ' . $config['type'][$a->Type] . '&raquo;<span title="Airport name">' . htmlentities($a->Navn) . "</span>" . $by . '</th></tr>
       </thead>
       <tbody>
       <tr>
-        <td>Eier</td><td>' . status($a->Eier, 1) . '</td>
+        <td>Owner</td><td>' . status($a->Eier, 1) . '</td>
       </tr>
       <tr>
-        <td>Innsamlet:</td><td>' . number_format($a->Konto) . ' kr</td>
+        <td>Account:</td><td>' . number_format($a->Konto) . ' kr</td>
       </tr>
       ' . $ex . '
       <tr>
-        <th colspan="2">Valg for eier:</th>
+        <th colspan="2">Owner options:</th>
       </tr>
       <tr>
         <td colspan="2">
         ' . $lottoupdate . '
-        <input type="submit" name="allout" value="Ta ut alle pengene!"><br>
-        <input type="submit" value="Overfør til en annen spiller:" name="overfor">
+        <input type="submit" name="allout" value="Withdraw all funds!"><br>
+        <input type="submit" value="Transfer to another player" name="overfor">
         <input type="text" placeholder="Nick" name="overfortil"></td>
       </tr>
       </tbody>
@@ -162,7 +162,7 @@ HTML;
     </form>';
         }
     } else {
-        echo feil('Ingen firmapaneler funnet!');
+        echo feil('No companies found!');
     }
 }
 endpage();

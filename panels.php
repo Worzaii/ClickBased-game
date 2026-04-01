@@ -33,7 +33,7 @@ if (r1() || r2() || r3() || support()) {
         <ul class="adminpanel">
             <li><a href="bankalle.php">Bankoverføringer</a></li>
             <li><a href="publiser.php">Legge til en nyhet</a></li>
-            <li><a href="ipsjekk.php">Sjekk spillere som kan bruke multi</a></li>
+            <li><a href="ip_check.php">Sjekk spillere som kan bruke multi</a></li>
             <li><a href="ban_user.php">Modkill spiller</a></li>
             <li><a href="ban_list.php">Ban-liste</a></li>
             <li><a href="poenglogg.php">Poeng-logg</a></li>
