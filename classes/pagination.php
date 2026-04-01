@@ -59,7 +59,7 @@ class Pagination
             $queryString .= '&amp;';
         }
 
-        return "https://".DOMENE_NAVN.'?'.$queryString.$this->get_var.'='.$pagenum;
+        return "https://".DOMAIN_NAME.'?'.$queryString.$this->get_var.'='.$pagenum;
     }
 
     function GetSeperator()

@@ -1,7 +1,7 @@
 function updatepage(str, responsediv) {
     let rese = '#' + responsediv;
     $(rese).fadeIn(1000).html(str).css({'display': 'block', 'color': 'red', 'word-break': 'break-all'});
-    $(rese).delay(1000).fadeOut(1500);
+    $(rese).delay(5000).fadeOut(800);
 }
 
 $(document).ready(function () {

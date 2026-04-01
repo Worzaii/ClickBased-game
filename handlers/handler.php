@@ -74,7 +74,7 @@ if (isset($_GET['getaccess'])) {
             $ins = $db->prepare("INSERT INTO `invsjekk`(`mail`,timestamp,`ip`,`code`)
 VALUES(?,(UNIX_TIMESTAMP() + 600),?,?)");
             if ($ins->execute([$m, $ip, $randomseed])) {
-                $url = PROTOCOL . DOMENE_NAVN . '/registermail.php?code=' . $randomseed . '&mail=' . urlencode($m);
+                $url = PROTOCOL . DOMAIN_NAME . '/registermail.php?code=' . $randomseed . '&mail=' . urlencode($m);
                 $message = "
                     <html lang=\"no\">
                     <head>
@@ -170,7 +170,7 @@ Du må også passe på at passordet inneholder minst 4 tegn eller mer.');
                     ]);
                     if ($newuser->rowCount() == 1) {
                         $str['string'] = lykket('Du har blitt registrert, du kan nå logge inn!
-                        <a href="' . PROTOCOL . DOMENE_NAVN . '/">Trykk her for å gå til innlogging</a>');
+                        <a href="' . PROTOCOL . DOMAIN_NAME . '/">Trykk her for å gå til innlogging</a>');
                         $str['res'] = 1;
                         $inv = $db->prepare("UPDATE `invsjekk` SET `used` = '1' WHERE `mail` = ? AND `code` = ?");
                         $inv->execute([
@@ -241,7 +241,7 @@ if (isset($_GET['forgotpassword'])) {
             $headers = 'MIME-Version: 1.0' . "\r\n";
             $headers .= 'Content-type: text/html; charset=utf-8' . "\r\n";
             $headers .= 'To: ' . $i->user . ' <' . $i->mail . '>' . "\r\n";
-            $headers .= 'From: ' . MAIL_SENDER . ' <' . HENVEND_MAIL . '>' . "\r\n";
+            $headers .= 'From: ' . MAIL_SENDER . ' <' . SUPPORT_EMAIL . '>' . "\r\n";
             if (mail($to, $head, $message, $headers)) {
                 $str['string'] = lykket('Det har blitt sendt en mail til mailadressen
  registrert på brukeren. Sjekk innboks/søppelpost.');
@@ -303,12 +303,12 @@ WHERE `uid` = ? AND resgen = ? AND `used` = '0' ORDER BY `id` DESC LIMIT 1");
                         $str['string'] = lykket('Passordet er oppdatert! ' .
                             'G&aring; til innlogging for &aring; fortsette!');
                     } else {
-                        $str['string'] = feil('Kunne ikke oppdatere passordet, kontakt oss på ' . HENVEND_MAIL);
+                        $str['string'] = feil('Kunne ikke oppdatere passordet, kontakt oss på ' . SUPPORT_EMAIL);
                     }
                 } else {
                     $str['string'] = feil('Kunne ikke oppdatere passordet!
 2 muligheter står:<br>Du prøvde å bruke samme passordet<br>Det var en feil i query til databasen!
-<br>Send en mail til ' . HENVEND_MAIL . ' om problemet redvarer!');
+<br>Send en mail til ' . SUPPORT_EMAIL . ' om problemet redvarer!');
                 }
             } else {
                 $str['string'] = feil('Brukerid-en finnes ikke!');

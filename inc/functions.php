@@ -185,9 +185,10 @@ function status($s)
     );
     $pre->bindParam(":val1", $s);
     $pre->bindParam(":val2", $s);
-    error_log("Result of execution: " . (($pre->execute()) ? "Successful!" : "Failed!!"));
+    $execution_status = (($pre->execute()) ? "Successful!" : "Failed!!");
+    #error_log("Result of execution: " . $execution_status);
     if ($user = $pre->fetchObject()) {
-        error_log("Status function called, values: " . var_export($user, true));
+        #error_log("Status function called, values: " . var_export($user, true));
         if ($user->status == 1) {
             $span = "stat1"; /* Admin */
         } elseif ($user->status == 2) {
@@ -496,9 +497,9 @@ function canUseFunction($jail, $bunker)
         $fe = fengsel(true);
         if ($fe !== false) {
             $write .= feil(
-                'Du er i fengsel, gjenstående tid: <span id="fengsel">' . $fe . '</span>
+                    'Du er i fengsel, gjenstående tid: <span id="fengsel">' . $fe . '</span>
             <br>Du er ute kl. ' . date("H:i:s d.m.Y", (time() + $fe))
-            ) .
+                ) .
                 '<script>teller(' . $fe . ', "fengsel", false, \'ned\');</script>';
         }
     }

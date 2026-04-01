@@ -57,9 +57,9 @@ if (isset($_SESSION['sessionzar'])) {
                 $st2 = $db->prepare("UPDATE `users` SET `lastactive` = UNIX_TIMESTAMP() WHERE `id` = ?");
                 if (!$st2->execute([$obj->id])) {
                     if ($obj->status == 1) {
-                        die('<p>Couldn\'t set info to DB. <br>' . $st2->errorInfo() . '</p>');
+                        die("<p>Couldn't set info to DB. <br>" . var_export($st2->errorInfo(), true) . "</p>");
                     } else {
-                        die('<p>Det har oppstått en feil i scriptet!!!</p>');
+                        die("<p>There's been a script error</p>");
                     }
                 }
             }

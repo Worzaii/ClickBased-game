@@ -18,22 +18,21 @@
     <div class="content">
         <nav>
             <ul>
-                <li><a href="profil.php?id=<?=$obj->id;?>">Profil</a></li>
-                <li><a href="innboks.php">Innboks</a></li>
-                <li><a href="nyheter.php">Nyheter</a></li>
-                <!--<li><a href="fengsel.php">Fengsel<?=$anyjail;?></a></li>
+                <li><a href="profil.php?id=<?=$obj->id;?>">Profile</a></li>
+                <li><a href="innboks.php">Inbox</a></li>
+                <li><a href="nyheter.php">News</a></li>
+                <!--<li><a href="fengsel.php">Jail<?=$anyjail;?></a></li>
                 <li><a href="bj.php">BlackJack</a></li>-->
-                <li><a href="online.php">Spillere pålogget (<?=$late_online;?>)</a></li>
+                <li><a href="online.php">Players online (<?=$late_online;?>)</a></li>
             </ul>
         </nav>
     </div>
 </div>
 <div id="information">
-    <p>Spillet har blitt oppdatert. CTRL + F5</p>
+    <p>Game has been updated, press CTRL + F5</p>
 </div>
 <?=$chat;?>
-<noscript><p>å spille uten javascript aktivert vil vise seg å være fungere dårlig, vennligst aktiver javascript eller
-        bruk en nettleser som støtter dette.</p>
+<noscript><p>Please enable JavaScript to improve your gaming experience.</p>
 </noscript>
 <section class="over_wrapper">
     <div class="wrapper">

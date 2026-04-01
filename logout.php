@@ -30,8 +30,8 @@ fortsatt å oppdatert siden i lengre perioder uten å lest melding mottat fra ad
 en annen ip.<br><span style="color:#c00">Om du mener at det er noen andre som har fått tak i ditt passord og
 logger inn hele tiden, resett ditt passord igjennom "glemt passord" så snart som overhodet mulig!
 Om de har fått kontroll over din email, ta kontakt på følgende
-emailadresse(du må kanskje opprette ny midlertidig email): <a href="mailto:' . HENVEND_MAIL . '">
-' . HENVEND_MAIL . '</a></span><br></p>';
+emailadresse(du må kanskje opprette ny midlertidig email): <a href="mailto:' . SUPPORT_EMAIL . '">
+' . SUPPORT_EMAIL . '</a></span><br></p>';
     } elseif ($g == 8) {
         $_SESSION['grunn'] = '<p class="feil">Crossing er ikke tillatt, utlogget!</p>';
     }

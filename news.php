@@ -1,7 +1,7 @@
 <?php
 
 include("core.php");
-startpage("Nyheter");
+startpage("News");
 ?>
     <h1>Nyheter</h1>
 <?php

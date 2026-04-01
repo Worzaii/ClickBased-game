@@ -12,7 +12,7 @@ if ($obj->image == null || $obj->image == '') {
 <?php
 if (r1() || r2() || r3() || $obj->support == 1) {
     echo '<h2>Panels</h2><ul>';
-    echo '<li><a href="panel.php" title="Your panels can be found here">Your panels</a></li>';
+    echo '<li><a href="panels.php" title="Your panels can be found here">Your panels</a></li>';
 
     if (r1() || r2() || support()) {
         echo '<li><a href="supportpanel.php">Supportcenter</a></li>';
@@ -39,18 +39,17 @@ if (r1() || r2() || r3() || $obj->support == 1) {
 </ul>
 <h2>Overview</h2>
 <ul>
-    <!--<li><a href="#">FAQ</a></li>
-    <li><a href="#">BB-koder</a></li>-->
-    <li><a href="/minside.php">My page</a></li>
-    <!--<li><a href="/statistikk.php">Statistikk</a></li>
-    <li><a href="/Ranstikk">Ran statistikk</a></li>-->
+    <li><a href="#">FAQ</a></li>
+    <li><a href="#">BB-koder</a></li>
+    <li><a href="/mypage.php">My page</a></li>
+    <li><a href="/statistikk.php">Statistics</a></li>
 </ul>
 <h2>Settings</h2>
 <ul>
-    <!--<li><a href="endre.php">Endre innstillinger</a></li>
-    <li><a href="finnspiller.php">Finn spiller</a></li>
-    <li><a href="endreprofil.php">Endre profil</a></li>
-    <li><a href="nypassord.php">Endre passord</a></li>-->
+    <li><a href="endre.php">Settings</a></li>
+    <li><a href="finnspiller.php">Find player</a></li>
+    <li><a href="endreprofil.php">Change profile</a></li>
+    <li><a href="nypassord.php">Change password</a></li>
     <li><a href="logout.php" onclick="return confirm('Confirm logging out?')">Log out</a></li>
 </ul>
 </div>
