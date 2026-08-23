@@ -9,7 +9,7 @@
     <meta http-equiv="content-type"
           content="text/html; charset=UTF-8">
     <title><?=$title;?></title>
-    <script src="./js/jquery-3.5.1.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js" integrity="sha512-8LENNbXmzI/Gbj+OwXmqR6V4QaUAw0/porPzy1+dQoJqC0JPHedWoe0DDOTL2uHA5XXJyIsPtiMHH86pVlay6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="./js/teller.js"></script>
 </head>
 <body>
