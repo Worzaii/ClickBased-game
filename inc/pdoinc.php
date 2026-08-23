@@ -12,26 +12,10 @@ try {
     if (php_sapi_name() != "cli") {
         error_log("Couldn't connect to database. Error: " . var_export($PDOException, true));
         die(json_encode([
-            'string' => "Kunne ikke koble til db. " . $PDOException->getMessage(),
+            'string' => "Couldn't connect to database, check logs. " . $PDOException->getMessage(),
             'state' => 0
         ]));
     } else {
         die("Couldn't connect to the database... Error message:\n" . $PDOException->getMessage());
     }
 }
-
-//try {
-//    $db = new PDO("pgsql:dbname=" . DATABASE . ";host=" . HOST, USERNAME, PASSWORD);
-//} catch (PDOException $PDOException) {
-//    if (php_sapi_name() != "cli") {
-//        error_log("Couldn't connect to database. Error: " . var_export($PDOException, true));
-//        die(
-//        json_encode([
-//            'string' => "Couldn't connect to database: " . $PDOException->getMessage(),
-//            'state' => 0
-//        ])
-//        );
-//    } else {
-//        die("Couldn't connect to the database... Error message:\n" . $PDOException->getMessage());
-//    }
-//}

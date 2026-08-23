@@ -9,7 +9,7 @@ services:
         working_dir: /application
         volumes:
             - '.:/application'
-            - './SQL:/docker-entrypoint-initdb.d'
+            - './SQL/db_init.sql:/docker-entrypoint-initdb.d/db_init.sql'
         environment:
             - MYSQL_ROOT_PASSWORD=mafia
             - MYSQL_DATABASE=mafia
@@ -17,13 +17,6 @@ services:
             - MYSQL_PASSWORD=mafia
         ports:
             - '27002:3306'
-
-#    database:
-#      image: 'postgres:latest'
-#      environment:
-#        POSTGRES_PASSWORD: "game"
-#        POSTGRES_USER: "game"
-#        POSTGRES_DB: "game"
 
     adminer:
       image: adminer

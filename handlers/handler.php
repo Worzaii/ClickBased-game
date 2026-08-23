@@ -20,7 +20,7 @@ include_once '../inc/pdoinc.php';
 if (isset($_GET['login'])) {
     if (isset($_POST['username']) && isset($_POST['password'])) {
         if (strlen($_POST['username']) === 0 || strlen($_POST['password']) === 0) {
-            $str['string'] = feil('Ingen informasjon ble postet!');
+            $str['string'] = feil('No information provided!');
         } else {
             $us = $_POST['username'];
             $pa = $_POST['password'];
@@ -45,19 +45,19 @@ if (isset($_GET['login'])) {
                     $st4->execute([$ip, gethostbyaddr($ip), $uid->id, $uid->pass]);
 
                     $str = [
-                        'string' => lykket('Innlogget! Et lite øyeblikk imens vi sender deg inn til nyhetssiden...'),
+                        'string' => lykket('Success! Redirecting to news...!'),
                         'state' => 1,
                         'href' => PROTOCOL . $domain . '/news.php'
                     ];
                 } else {
-                    $str['string'] = feil('Feil passord');
+                    $str['string'] = feil('Wrong password!');
                 }
             } else {
-                $str['string'] = feil('Konto eksisterer ikke');
+                $str['string'] = feil('Account does not exist!');
             }
         }
     } else {
-        $str['string'] = info('Ingen informasjon ble sendt!');
+        $str['string'] = info('No data sent!');
     }
 }
 if (isset($_GET['getaccess'])) {
@@ -69,7 +69,7 @@ if (isset($_GET['getaccess'])) {
         $res = $db->query("SELECT COUNT(*) as numrows FROM `invsjekk` WHERE `ip` = '" . $_SERVER['REMOTE_ADDR'] . "'
         AND `used` = '0' AND `timestamp` > '" . time() . "'");
         if ($res->fetchColumn() == 0) {
-            $subject = 'Registrering';
+            $subject = 'Register';
             $randomseed = rand();
             $ins = $db->prepare("INSERT INTO `invsjekk`(`mail`,timestamp,`ip`,`code`)
 VALUES(?,(UNIX_TIMESTAMP() + 600),?,?)");
@@ -78,10 +78,10 @@ VALUES(?,(UNIX_TIMESTAMP() + 600),?,?)");
                 $message = "
                     <html lang=\"no\">
                     <head>
-                    <title>Invitasjon til registrering</title>
+                    <title>Register</title>
                     </head>
                     <body>
-                    <h1>Klikk på linken under for å gå til registrering</h1>
+                    <h1>Request to register your account</h1>
                     <p><a href=\"{$url}\">{$url}</a></p>
                     </body>
                     </html>
@@ -90,21 +90,19 @@ VALUES(?,(UNIX_TIMESTAMP() + 600),?,?)");
                 $headers .= 'To: ' . $m . ' <' . $m . '>' . "\r\n";
                 $headers .= 'From: ' . NAVN_DOMENE . ' <noreply@' . MAIL_SENDER . '>' . "\r\n";
                 if (mail($m, $subject, $message, $headers)) {
-                    $str['string'] = lykket('Det ble sendt en email til ' . htmlentities($m) . '
-                fra noreply@' . MAIL_SENDER . '!
-                Sjekk innboks(mulig søppelpost også).');
+                    $str['string'] = lykket('An email has been sent to ' . htmlentities($m) . '
+                from noreply@' . MAIL_SENDER . '!
+                Check your inbox, and spam-mail to see if you\'ve received the mail.');
                     $str['res'] = 1;
                 } else {
-                    $str['string'] = feil('Kunne ikke sende mail! Kan være feilkonfigurasjon
-                i script eller ikke ferdig modul.');
+                    $str['string'] = feil('Couldn\'t send email, developer needs to check logs!');
                 }
             }
         } else {
             $f = $db->fetch_object();
             $left = $f->time - time();
-            $str['string'] = feil('Du må vente med å motta ny invitasjon,
-            eller bruke den du har mottatt på ' . $f->mail . '.
-            Det gjenstår ' . $left . ' sekunder før du kan prøve igjen.');
+            $str['string'] = feil('There\'s a limiter to resending code for ' . $f->mail . '.
+            You can try again in ' . $left . ' seconds.');
         }
     }
 }
@@ -119,20 +117,19 @@ if (isset($_GET['brukerreg'])) {
     $check->execute([$u]);
     if ($check->fetchColumn() != 1) {
         /* No users go by that name, continuing... */
-        if (!preg_match("/^[a-z]+[\w._-]*$/i", $u) || (strlen($u) <= 3 || strlen($u) >= 21) || (strlen($p) <= 3)) {
-            $str['string'] = feil('Brukernavn ikke godkjent! Sjekk at du oppfyller kriteriene:<br>
-Bokstaver fra a-z(små eller store) Du kan også bruke _(underscore).
-Det kan være mellom 4-20 tegn.
-Du må også passe på at passordet inneholder minst 4 tegn eller mer.');
+        if (!preg_match("/^[a-z]+[\w._-]*$/i", $u) || (strlen($u) <= 3 || strlen($u) >= 21) || (strlen($p) < 8)) {
+            $str['string'] = feil('Username invalid! Requirements:<br>
+Letters between a-z(insensitive), _(underscore) allowed.
+Length: 4-20.
+Password needs to be at least 8 in length.');
             if (!preg_match("/^[a-z]+[\w._-]*$/i", $u)) {
-                $str['string'] .= '<p>Brukernavnet ble ikke godkjent!</p>';
+                $str['string'] .= '<p>Username invalid!</p>';
             }
             if (strlen($u) <= 3 || strlen($u) >= 21) {
-                $str['string'] .= '<p>Brukernavnet må være mellom 4-20 tegn! Du hadde
-' . strlen($u) . ' tegn!</p>';
+                $str['string'] .= '<p>Username length must match length of 4-20! You\'ve entered: ' . strlen($u) . '</p>';
             }
-            if (strlen($p) <= 3) {
-                $str['string'] .= '<p>Passordet var for kort, ha minst 4 tegn!</p>';
+            if (strlen($p) < 8) {
+                $str['string'] .= '<p>Password too short, it must be at least 8 in length, you had ' . strlen($p) . '</p>';
             }
         } else {
             $s = $db->prepare("SELECT count(*) FROM `invsjekk` WHERE `code` = ? AND `mail` = ? AND `used` = '0'");
@@ -154,8 +151,7 @@ Du må også passe på at passordet inneholder minst 4 tegn eller mer.');
                     }
                 }
                 if (isset($error) && $error === 1) {
-                    $str['string'] = feil('Brukeren din angav i verving ble ikke godkjent.
-                    Prøv igjen, eller la feltet stå tomt.');
+                    $str['string'] = feil('Referral invalid! Try again or leave empty.');
                 } else {
                     $password = password_hash($p, PASSWORD_BCRYPT);
                     $newuser = $db->prepare("INSERT INTO `users`(`user`,`pass`,`mail`,`regip`,`reghostname`,
@@ -169,8 +165,7 @@ Du må også passe på at passordet inneholder minst 4 tegn eller mer.');
                         gethostbyaddr($ip)
                     ]);
                     if ($newuser->rowCount() == 1) {
-                        $str['string'] = lykket('Du har blitt registrert, du kan nå logge inn!
-                        <a href="' . PROTOCOL . DOMAIN_NAME . '/">Trykk her for å gå til innlogging</a>');
+                        $str['string'] = lykket('Account creation successful! You can log in here: <a href="' . PROTOCOL . DOMAIN_NAME . '/">Login here</a>');
                         $str['res'] = 1;
                         $inv = $db->prepare("UPDATE `invsjekk` SET `used` = '1' WHERE `mail` = ? AND `code` = ?");
                         $inv->execute([
@@ -182,17 +177,15 @@ Du må også passe på at passordet inneholder minst 4 tegn eller mer.');
                                 var_export($inv->errorInfo(), true));
                         }
                     } else {
-                        $str['string'] = feil('Brukeren kunne ikke bli lagt inn i databasen, prøv igjen,
-                        ta gjerne kontakt med support: support@' . MAIL_SENDER . '!');
+                        $str['string'] = feil('Account couldn\'t be created, please reach out to developer! Logs should show the reason');
                     }
                 }
             } else {
-                $str['string'] = feil('Koden er ikke godkjent! Den kan være brukt allerede,
-                eller mailen har ingen tilknytning til koden.');
+                $str['string'] = feil('Code invalid, expired or used. Please request a new registration link by email.');
             }
         }
     } else {
-        $str['string'] = feil('Du må velge et annet brukernavn, da dette er i bruk.');
+        $str['string'] = feil('Username taken, try a different username.');
     }
 }
 
@@ -221,20 +214,19 @@ if (isset($_GET['forgotpassword'])) {
             $message = '
       <html>
       <head>
-      <title>Nytt passord</title>
+      <title>Password reset</title>
       </head>
       <body>
-      <h1>Gjenopprett din brukerkonto</h1>
+      <h1>Password reset request</h1>
       <div style="width:95%;border-bottom:2px dotted #3e3e3e; margin: 0 auto;"></div>
-      <p>Noen med følgende IP-adresse <i>' . $_SERVER['REMOTE_ADDR'] . '</i> har bedt om at passordet på
-       brukernavn <b>' . $i->user . '</b> skal tilbakestilles.<br>
-      Klikk på denne lenken for å tilbakestille passordet:<br>
+      <p>The following IP has requested a password reset: <i>' . $_SERVER['REMOTE_ADDR'] . '</i> for the account:  <b>' . $i->user . '</b><br>
+      If this was you, enter this link to set a new password:<br>
       <a href="' . PROTOCOL . $domain . '/resetpass.php?id=' . $i->id . '&resgen=' . $resgen . '">
       ' . PROTOCOL . $domain . '/resetpass.php?id=' . $i->id . '&resgen=' . $resgen . '</a><br>
-      Om det ikke var du som ba om at passordet skulle tilbakestilles anbefales det at du ser bort fra denne mailen.
-       Det kan også være det at noen har kontroll på din e-post og dermed prøver å
-       få tilgang til din bruker igjennom din e-post! Hvis du er smart, oppdater ditt passord på både
-        ' . $domain . ' og hos din e-post-leverandør!</p>
+      If you did not request a password reset, it is recommended that you ignore this email.
+It is also possible that someone has control over your email and is trying to
+access your account through your email! Please consider updating your password on both
+        ' . $domain . ' and any other possibly affected services.</p>
       </body>
       </html>
       ';
@@ -243,18 +235,15 @@ if (isset($_GET['forgotpassword'])) {
             $headers .= 'To: ' . $i->user . ' <' . $i->mail . '>' . "\r\n";
             $headers .= 'From: ' . MAIL_SENDER . ' <' . SUPPORT_EMAIL . '>' . "\r\n";
             if (mail($to, $head, $message, $headers)) {
-                $str['string'] = lykket('Det har blitt sendt en mail til mailadressen
- registrert på brukeren. Sjekk innboks/søppelpost.');
+                $str['string'] = lykket('An email has been sent to the email address registered with the user. Check your inbox/spam.');
             } else {
-                $str['string'] = feil('Mailen kunne ikke sendes, beklager. Ta kontakt med
-Ledelsen via mailadressen: <a href="mailto:werzairenet@' . MAIL_SENDER . '">system@' . MAIL_SENDER . '</a>.');
+                $str['string'] = feil('The mail could not be sent. Please reach out to developer for assistance in managing your account.');
             }
         } else {
-            $str['string'] = feil('Det ble ikke funnet noen brukere med oppgitt informasjon,
-sjekk at du har skrevet riktig!');
+            $str['string'] = feil('No users were found with the information provided, check that you have typed it correctly!');
         }
     } else {
-        $str['string'] = feil('Det ble ikke oppgitt noen informasjon, sjekk at du skrev noe i feltene!');
+        $str['string'] = feil('No information was entered, check that you entered something in the fields!');
     }
 }
 if (isset($_GET['resetpassword'])) {
@@ -287,38 +276,32 @@ if (isset($_GET['resetpassword'])) {
                     $uid
                 ]);
                 if ($f3->rowCount() == 1) {
-                    $str['string'] = lykket('Ditt passord har blitt endret! <br>
-Du kan nå logge inn på innloggingssiden med det nye passordet ditt!');
+                    $str['string'] = lykket('Your password has been changed! <br>
+You can now log in to the login page with your new password!');
                     $str['res'] = 1;
-                    /**
-                     * Todo: Implement logg for password resets?
-                     * $db->query("INSERT INTO `respaslogg`(`uid`,`time`,`oldpass`,`newpass`,`ip`)
-                     * VALUES('$uid',UNIX_TIMESTAMP(),'{$obj->pass}','" . md5($p1) . "','$ip')");
-                     * ** Might reimplement later
-                     */
                     $respw = $db->prepare("UPDATE `resetpasset` SET `used` = '1'
 WHERE `uid` = ? AND resgen = ? AND `used` = '0' ORDER BY `id` DESC LIMIT 1");
                     $respw->execute([$uid, $resgen]);
                     if ($respw->rowCount() == 1) {
-                        $str['string'] = lykket('Passordet er oppdatert! ' .
-                            'G&aring; til innlogging for &aring; fortsette!');
+                        $str['string'] = lykket('Password updated! ' .
+                            'You can now log in to the login page with your new password!');
                     } else {
-                        $str['string'] = feil('Kunne ikke oppdatere passordet, kontakt oss på ' . SUPPORT_EMAIL);
+                        $str['string'] = feil('Couldn\t update the password, please contact the developer.');
                     }
                 } else {
-                    $str['string'] = feil('Kunne ikke oppdatere passordet!
-2 muligheter står:<br>Du prøvde å bruke samme passordet<br>Det var en feil i query til databasen!
-<br>Send en mail til ' . SUPPORT_EMAIL . ' om problemet redvarer!');
+                    $str['string'] = feil('Could not update password!
+2 possibilities are:<br>You tried to use the same password<br>There was an error in the database query!
+<br>Send an email to ' . SUPPORT_EMAIL . ' if the problem persists!');
                 }
             } else {
-                $str['string'] = feil('Brukerid-en finnes ikke!');
+                $str['string'] = feil('Account doesn\'t exist!');
             }
         } else {
-            $str['string'] = feil('Denne koden er ikke lengre tilgjengelig!');
+            $str['string'] = feil('This code is no longer available.');
         }
     } else {
-        $str['string'] = feil('Passordet ditt må være 4 tegn eller lengre,' .
-            'og være like i begge feltene under! Det kan også være at ikke riktig uid ble postet.');
+        $str['string'] = feil('Your password must be 8 characters or longer, and be the same in both fields below! ' .
+            'It is also possible that the wrong uid was posted.');
     }
 }
 print(json_encode($str));
