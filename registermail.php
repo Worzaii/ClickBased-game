@@ -33,7 +33,7 @@ AND `mail` = ? AND `used` = '0' AND `timestamp` > UNIX_TIMESTAMP()");
     <meta name="keywords" content="">
     <meta name="author" content="">
     <link type="text/css" rel="stylesheet" href="css/login.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js" integrity="sha512-8LENNbXmzI/Gbj+OwXmqR6V4QaUAw0/porPzy1+dQoJqC0JPHedWoe0DDOTL2uHA5XXJyIsPtiMHH86pVlay6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="js/handler.js" type="text/javascript"></script>
 </head>
 <body>
